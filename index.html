@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Estoque</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+/* ===== BOTÃO ===== */
+.btn-personalizado {
+  background-color: #0653a5;
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-personalizado:hover { opacity: 0.9; }
+
+/* ===== MENU ===== */
+.menu-topo {
+  background-color: #df1313;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  position: fixed;
+  top: 0;
+  width: 99%;
+  z-index: 100;
+}
+.menu-topo nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 40px;
+  font-weight: bold;
+}
+
+/* ===== LOGIN ===== */
+.login-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.erro {
+  color: red;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== CONTEÚDO ===== */
+main {
+  padding-top: 80px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="login">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+    <button class="btn-personalizado" onclick="logar()">Entrar</button>
+    <p class="erro" id="erro"></p>
+  </div>
+</div>
+
+<!-- SISTEMA -->
+<div id="sistema" style="display:none;">
+  <header class="menu-topo">
+    <div class="logo">📦 Estoque</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="inicio.html">Produto</a>
+      <a href="catálogo.html">Catálogo</a>
+      <a href="estoque.html">Estoque</a>
+      <a href="#" onclick="sair()">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Bem-vindo ao sistema</h1>
+    <p>Controle simples de produtos e estoque.</p>
+    <p id="usuarioLogado"></p>
+  </main>
+</div>
+
+<script>
+const usuariosPermitidos = ["tst"];
+const senhaCorreta = "hhtec";
+
+function logar() {
+  const usuario = document.getElementById("usuario").value.toLowerCase();
+  const senha = document.getElementById("senha").value;
+  const erro = document.getElementById("erro");
+
+  if (usuariosPermitidos.includes(usuario) && senha === senhaCorreta) {
+    localStorage.setItem("logado", "true");
+    localStorage.setItem("usuario", usuario);
+    mostrarSistema();
+  } else {
+    erro.innerText = "Usuário ou senha incorretos";
+  }
+}
+
+function mostrarSistema() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("sistema").style.display = "block";
+  document.getElementById("usuarioLogado").innerText =
+    "Usuário logado: " + localStorage.getItem("usuario");
+}
+
+function sair() {
+  localStorage.clear();
+  location.reload();
+}
+
+// mantém logado
+if (localStorage.getItem("logado") === "true") {
+  mostrarSistema();
+}
+</script>
+
+</body>
+</html>
